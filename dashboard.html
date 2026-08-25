@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEON // DASHBOARD</title>
+
+
+
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --cyan: #00f7ff;
+            --blue: #0066ff;
+            --purple: #9d00ff;
+            --bg: #03040b;
+            --panel: rgba(255, 255, 255, .05);
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 20% 20%,
+                rgba(0,247,255,.12),
+                transparent 30%),
+                radial-gradient(circle at 80% 80%,
+                rgba(157,0,255,.12),
+                transparent 30%),
+                var(--bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* GRID */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(0,247,255,.04) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(0,247,255,.04) 1px,
+                    transparent 1px
+                );
+
+            background-size: 45px 45px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            background: rgba(0,0,0,.35);
+            border-bottom: 1px solid rgba(0,247,255,.2);
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 3px;
+
+            color: var(--cyan);
+
+            text-shadow:
+                0 0 10px var(--cyan),
+                0 0 25px var(--cyan);
+        }
+
+        .logout {
+            padding: 9px 18px;
+
+            border: 1px solid var(--cyan);
+            border-radius: 8px;
+
+            color: var(--cyan);
+            background: transparent;
+
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .logout:hover {
+            background: var(--cyan);
+            color: #001014;
+
+            box-shadow:
+                0 0 15px var(--cyan);
+        }
+
+        /* CONTENT */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-size: 38px;
+            letter-spacing: 2px;
+
+            text-shadow:
+                0 0 10px var(--cyan);
+        }
+
+        .welcome p {
+            color: #8491a3;
+            margin-top: 8px;
+        }
+
+/* REAL-TIME CLOCK */
+
+.clock-panel {
+    margin-bottom: 25px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background:
+        rgba(255,255,255,.05);
+
+    border:
+        1px solid rgba(0,247,255,.2);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 20px
+        rgba(0,247,255,.05);
+}
+
+.clock-label {
+    color: #738091;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 8px;
+}
+
+.clock {
+    color: var(--cyan);
+
+    font-size: 45px;
+
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 0 10px var(--cyan),
+        0 0 25px var(--cyan);
+}
+
+.date {
+    margin-top: 8px;
+
+    color: #b6c1cf;
+
+    font-size: 13px;
+}
+
+/* SYSTEM STATUS */
+
+.system-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: statusBlink 1.5s infinite;
+}
+
+@keyframes statusBlink {
+    50% {
+        opacity: .3;
+    }
+}
+
+/* OVERALL SYSTEM SCORE */
+
+.overall-panel {
+
+    width: 100%;
+
+    margin-bottom: 25px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    background:
+        rgba(255,255,255,.05);
+
+    border:
+        1px solid rgba(157,0,255,.2);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(18px);
+
+}
+
+
+.overall-title {
+
+    color: var(--cyan);
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+
+    text-shadow:
+        0 0 8px var(--cyan);
+
+}
+
+
+.overall-score {
+
+    color: var(--cyan);
+
+    font-size: 52px;
+
+    font-weight: 800;
+
+    text-shadow:
+        0 0 10px var(--cyan),
+        0 0 25px var(--cyan);
+
+}
+
+
+.overall-status {
+
+    margin-top: 8px;
+
+    color: var(--green);
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+}
+
+        /* CARDS */
+
+/* SYSTEM OVERVIEW */
+
+.overview-panel {
+
+    width: 100%;
+
+    margin-bottom: 25px;
+
+    padding: 25px;
+
+    background:
+        rgba(255,255,255,.05);
+
+    border:
+        1px solid rgba(0,247,255,.15);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(18px);
+
+}
+
+
+.overview-title {
+
+    margin-bottom: 18px;
+
+    color: var(--cyan);
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 8px var(--cyan);
+
+}
+
+
+.overview-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 13px 0;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.07);
+
+    font-size: 13px;
+
+}
+
+
+.overview-item:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.overview-online {
+
+    color: var(--green);
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+}
+
+        .cards {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .card {cursor: pointer;
+            position: relative;
+
+            padding: 28px;
+
+            background: var(--panel);
+
+            border: 1px solid rgba(0,247,255,.15);
+
+            border-radius: 18px;
+
+            backdrop-filter: blur(18px);
+
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+
+            border-color: var(--cyan);
+
+            box-shadow:
+                0 0 20px rgba(0,247,255,.15);
+        }
+
+        .icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+
+            color: var(--cyan);
+
+            text-shadow:
+                0 0 10px var(--cyan);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #7d8999;
+            font-size: 13px;
+        }
+
+        /* SYSTEM STATUS */
+
+        .system 1 {
+            margin-top: 25px;
+
+            display: grid;
+
+            grid-template-columns: 2fr 1fr;
+
+            gap: 20px;
+        }
+
+        .panel {
+            padding: 28px;
+
+            background: var(--panel);
+
+            border: 1px solid rgba(157,0,255,.2);
+
+            border-radius: 18px;
+
+            backdrop-filter: blur(18px);
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+
+            color: var(--cyan);
+
+            text-shadow:
+                0 0 8px rgba(0,247,255,.6);
+        }
+
+        /* PROGRESS */
+
+        .progress-box {
+            margin-bottom: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+
+            margin-bottom: 8px;
+
+            font-size: 13px;
+        }
+
+        .progress {
+            height: 8px;
+
+            background: rgba(255,255,255,.08);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--blue),
+                    var(--cyan)
+                );
+
+            box-shadow:
+                0 0 10px var(--cyan);
+        }
+
+        .cpu {
+            width: 72%;
+        }
+
+        .ram {
+            width: 58%;
+        }
+
+        .storage {
+            width: 43%;
+        }
+
+        /* STATUS */
+
+        .online {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+
+            background: #00ff88;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 10px #00ff88;
+
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .3;
+            }
+        }
+
+        .server-info {
+            color: #7d8999;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+
+            margin: 50px 0 25px;
+
+            color: #596575;
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .system {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 29px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            .container {
+                margin-top: 35px;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .logout {
+                padding: 7px 13px;
+                font-size: 12px;
+            }
+
+            .card,
+            .panel {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+        
+        </div>
+
+        <button class="logout" onclick="logout()">
+            LOGOUT
+        </button>
+
+    </nav>
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <h1>
+                SELAMAT DATANG, PENGGUNA
+            </h1>
+
+            <p>
+                System authentication successful.
+                
+            </p>
+
+        </section>
+
+
+        <!-- CARDS -->
+
+<div class="clock-panel">
+
+    <div class="clock-label">
+        SYSTEM TIME
+    </div>
+
+    <div
+        class="clock"
+        id="clock">
+        00:00:00
+    </div>
+
+    <div
+        class="date"
+        id="date">
+        --
+    </div>
+
+</div>
+
+<div class="system-status">
+
+<div class="overview-panel">
+
+    <div class="overview-title">
+        SYSTEM OVERVIEW
+    </div>
+
+    <!-- OVERALL SYSTEM SCORE -->
+
+<div class="overall-panel">
+
+    <div class="overall-title">
+        OVERALL SYSTEM SCORE
+    </div>
+
+    <div
+        class="overall-score"
+        id="overallScore">
+
+        94 / 100
+
+    </div>
+
+    <div
+        class="overall-status"
+        id="overallStatus">
+
+        SYSTEM EXCELLENT
+
+    </div>
+
+</div>
+
+    <div class="overview-item">
+
+        <span>
+            🌐 NETWORK
+        </span>
+
+        <span class="overview-online">
+            ● ONLINE
+        </span>
+
+    </div>
+
+
+    <div class="overview-item">
+
+        <span>
+            🖥️ SYSTEM
+        </span>
+
+        <span class="overview-online">
+            ● NORMAL
+        </span>
+
+    </div>
+
+
+    <div class="overview-item">
+
+        <span>
+            ⚡ PERFORMANCE
+        </span>
+
+        <span class="overview-online">
+             ● EXCELLENT
+        </span>
+
+    </div>
+
+
+    <div class="overview-item">
+
+        <span>
+            🛡️ SECURITY
+        </span>
+
+        <span class="overview-online">
+            ● PROTECTED
+        </span>
+
+    </div>
+
+</div>
+
+    <span class="status-dot"></span>
+
+    <span>
+        ALL SYSTEMS OPERATIONAL
+    </span>
+
+</div>
+
+        <section class="cards">
+<!-- SYSTEM -->
+<a href="system.html" class="card">
+
+    <div class="icon">
+        ◈
+    </div>
+
+    <h2>
+        SYSTEM
+    </h2>
+
+    <p>
+        All systems are currently
+        operating normally.
+    </p>
+
+</a>
+<!-- NETWORK -->
+<a href="network.html" class="card">
+
+    <div class="icon">
+        ◈
+    </div>
+
+    <h2>
+        NETWORK
+    </h2>
+
+    <p>
+        Monitor network connection
+        and activity.
+    </p>
+
+</a>
+           
+
+  <div class="card" onclick="goPerformance()">
+
+    <div class="icon">
+        ⚡
+    </div>
+
+    <h2>
+        PERFORMANCE
+    </h2>
+
+    <p>
+        System performance is
+        running at optimal levels.
+    </p>
+
+</div>
+
+            <div class="card">
+
+                <div class="icon">
+                    ◉
+                </div>
+
+                <h2>
+
+<div class="card" onclick="goSecurity()">
+
+    <div class="icon">
+        🛡️
+    </div>
+
+    <h2>
+        SECURITY
+    </h2>
+
+    <p>
+        Security monitoring and
+        threat protection system.
+    </p>
+
+</div>
+   <script>
+
+/* REAL-TIME CLOCK */
+
+function updateClock() {
+
+    const now =
+        new Date();
+
+    const time =
+        now.toLocaleTimeString(
+            "id-ID",
+            {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            }
+        );
+
+    const date =
+        now.toLocaleDateString(
+            "id-ID",
+            {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+
+    document.getElementById("clock")
+        .textContent =
+        time;
+
+    document.getElementById("date")
+        .textContent =
+        date;
+
+}
+
+
+updateClock();
+
+setInterval(
+    updateClock,
+    1000
+);
+
+    function logout() {
+
+        const confirmLogout =
+            confirm("Apakah kamu yakin ingin logout?");
+
+        if (confirmLogout) {
+
+            window.location.href = "index.html";
+
+        }
+
+    }
+
+
+    function openSystem() {
+
+        window.location.href =
+            "system.html";
+
+    }
+
+
+    function goPerformance() {
+
+        window.location.href =
+            "performance.html";
+
+    }
+    function goSecurity() {
+        
+
+    window.location.href =
+        "security.html";
+
+}
+
+/* OVERALL SYSTEM SCORE */
+
+setInterval(() => {
+
+    const networkScore =
+        Math.floor(
+            Math.random() * 10
+        ) + 90;
+
+
+    const systemScore =
+        Math.floor(
+            Math.random() * 10
+        ) + 90;
+
+
+    const performanceScore =
+        Math.floor(
+            Math.random() * 15
+        ) + 85;
+
+
+    const securityScore =
+        Math.floor(
+            Math.random() * 8
+        ) + 92;
+
+
+    const overallScore =
+        Math.round(
+            (
+                networkScore +
+                systemScore +
+                performanceScore +
+                securityScore
+            ) / 4
+        );
+
+
+    document.getElementById("overallScore")
+        .textContent =
+        overallScore + " / 100";
+
+
+    let status = "";
+
+
+    if (overallScore >= 95) {
+
+        status =
+            "SYSTEM EXCELLENT";
+
+    } else if (overallScore >= 85) {
+
+        status =
+            "SYSTEM GOOD";
+
+    } else if (overallScore >= 70) {
+
+        status =
+            "SYSTEM WARNING";
+
+    } else {
+
+        status =
+            "SYSTEM CRITICAL";
+
+    }
+
+
+    document.getElementById("overallStatus")
+        .textContent =
+        status;
+
+
+}, 3000);
+
+</script>
+
+
+</body>
+</html>
